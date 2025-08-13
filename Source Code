@@ -1,0 +1,84 @@
+// C++ code
+//
+int EnableR = 3;
+int ForwardR = 4;
+int ReverseR = 5;
+
+int EnableL = 6;
+int ForwardL = 7;
+int ReverseL = 8;
+int val = 0;
+void setup()
+{
+  pinMode(EnableR, OUTPUT);
+  pinMode(ForwardR, OUTPUT);
+  pinMode(ReverseR, OUTPUT);
+  
+  pinMode(EnableL, OUTPUT);
+  pinMode(ForwardL, OUTPUT);
+  pinMode(ReverseL, OUTPUT);
+  
+   Serial.begin(9600);
+}
+
+void loop()
+{
+  analogWrite(EnableR, 255);
+  analogWrite(EnableL, 255);
+  Forward();
+  delay(1000); // Wait for 1000 millisecond(s)
+  Reverse();
+  delay(1000); // Wait for 1000 millisecond(s)
+  RightTurn();
+  delay(1000);
+  LeftTurn();
+  delay(1000);
+  
+
+}
+
+void RightF() {
+  digitalWrite(ReverseR, LOW);
+  digitalWrite(ForwardR, HIGH);
+}
+
+void RightR() {
+  digitalWrite(ForwardR, LOW);
+  digitalWrite(ReverseR, HIGH);
+  
+}
+
+void LeftF() {
+  digitalWrite(ReverseL, LOW);
+  digitalWrite(ForwardL, HIGH);
+}
+
+void LeftR() {
+  digitalWrite(ForwardL, LOW);
+  digitalWrite(ReverseL, HIGH);
+  
+}
+
+void Forward() {
+  RightF();
+  LeftF();
+}
+
+void Reverse() {
+  RightR();
+  LeftR();
+}
+
+void RightTurn() {
+  RightR();
+  LeftF();
+}
+
+void LeftTurn() {
+  RightF();
+  LeftR();
+  
+   val = analogRead(A1);
+  Serial.println(val);
+  delay(100);
+}
